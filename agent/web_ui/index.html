@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZHUKEAHYEW Agent Web</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="dot"></div>
+          <h1>ZHUKEAHYEW</h1>
+        </div>
+        <button id="new-chat-btn" class="btn primary">新对话</button>
+        <div class="history-panel">
+          <div class="panel-title">历史会话</div>
+          <div class="search-box">
+            <input
+              id="conversation-search"
+              type="text"
+              placeholder="搜索会话..."
+              autocomplete="off"
+            />
+            <button id="conversation-search-clear" class="search-clear-btn" type="button">×</button>
+          </div>
+          <div id="conversation-list" class="conversation-list">
+            <div class="conversation-item muted">加载中...</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="meta-label">当前角色</div>
+          <div id="persona" class="meta-value">加载中...</div>
+        </div>
+        <div class="skills-panel">
+          <div class="panel-title">技能列表</div>
+          <div id="skills-list" class="skills-list">
+            <div class="skill-item muted">加载中...</div>
+          </div>
+        </div>
+        <div class="tips">
+          <p>BY ZHUKEAHYEW</p>
+        </div>
+      </aside>
+
+      <main class="chat-shell">
+        <header class="topbar">
+          <h2 id="conversation-title">对话</h2>
+          <span id="status-pill" class="status idle">空闲</span>
+        </header>
+
+        <section id="chat-list" class="chat-list"></section>
+
+        <footer class="composer">
+          <div id="quote-box" class="quote-box hidden">
+            <div class="quote-head">
+              <span class="quote-label">引用追问</span>
+              <button id="quote-clear-btn" class="quote-clear-btn" type="button">清除</button>
+            </div>
+            <div id="quote-text" class="quote-text"></div>
+          </div>
+          <textarea
+            id="message-input"
+            rows="1"
+            placeholder="今天在忙什么？"
+          ></textarea>
+          <div class="composer-actions">
+            <label class="work-mode-control inline" for="work-mode-select">
+              <span class="work-mode-label">Mode</span>
+              <select id="work-mode-select" class="work-mode-select">
+                <option value="default">Default</option>
+                <option value="chat_only">chat-only</option>
+              </select>
+            </label>
+            <button id="send-btn" class="btn send" type="button">发送</button>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
